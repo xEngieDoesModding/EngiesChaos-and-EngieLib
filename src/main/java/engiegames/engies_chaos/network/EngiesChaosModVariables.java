@@ -120,6 +120,8 @@ public class EngiesChaosModVariables {
 			clone.diffadvancement7 = original.diffadvancement7;
 			clone.diffadvancement8 = original.diffadvancement8;
 			clone.diffadvancement9 = original.diffadvancement9;
+			clone.difficultyoverlaycoordinate1 = original.difficultyoverlaycoordinate1;
+			clone.difficultyoverlaycoordinate2 = original.difficultyoverlaycoordinate2;
 			clone.difficultyoverlaytoggle = original.difficultyoverlaytoggle;
 			clone.DoomsdayAlive = original.DoomsdayAlive;
 			clone.DoomsdayRiskTrackToggle = original.DoomsdayRiskTrackToggle;
@@ -367,6 +369,7 @@ public class EngiesChaosModVariables {
 		public boolean extremeddaylightningenabled = false;
 		public boolean extremelightningenabled = false;
 		public boolean FallingTreeInstalled = false;
+		public boolean finalforecasthordedialogue = false;
 		public boolean firstplayofaltsoundtrack = false;
 		public double forecastdialogue = 0;
 		public double forecasthordedialogue = 0;
@@ -382,6 +385,7 @@ public class EngiesChaosModVariables {
 		public boolean hewhowatches = false;
 		public boolean HHGkilledtoggle = false;
 		public double hordecooldown = 0;
+		public double HordeDialogueDisappearTimer = 0;
 		public double HordeRX = 0;
 		public double HordeRZ = 0;
 		public boolean hordespawnstoggle = false;
@@ -553,6 +557,7 @@ public class EngiesChaosModVariables {
 		public boolean truehardcoreenabledonworld = false;
 		public double tstormlightning = 0;
 		public boolean unlockedtruechaos = false;
+		public boolean unlockend = false;
 		public String userids = "";
 		public boolean VeinMinerInstalled = false;
 		public boolean warnonce = false;
@@ -560,9 +565,6 @@ public class EngiesChaosModVariables {
 		public double wormholesharkorandnum = 0;
 		public boolean xengiesharkoabletospawn = false;
 		public double xengiesharkorandnum = 0;
-		public double HordeDialogueDisappearTimer = 0;
-		public boolean finalforecasthordedialogue = false;
-		public boolean unlockend = false;
 
 		public static MapVariables load(CompoundTag tag) {
 			MapVariables data = new MapVariables();
@@ -680,6 +682,7 @@ public class EngiesChaosModVariables {
 			extremeddaylightningenabled = nbt.getBoolean("extremeddaylightningenabled");
 			extremelightningenabled = nbt.getBoolean("extremelightningenabled");
 			FallingTreeInstalled = nbt.getBoolean("FallingTreeInstalled");
+			finalforecasthordedialogue = nbt.getBoolean("finalforecasthordedialogue");
 			firstplayofaltsoundtrack = nbt.getBoolean("firstplayofaltsoundtrack");
 			forecastdialogue = nbt.getDouble("forecastdialogue");
 			forecasthordedialogue = nbt.getDouble("forecasthordedialogue");
@@ -695,6 +698,7 @@ public class EngiesChaosModVariables {
 			hewhowatches = nbt.getBoolean("hewhowatches");
 			HHGkilledtoggle = nbt.getBoolean("HHGkilledtoggle");
 			hordecooldown = nbt.getDouble("hordecooldown");
+			HordeDialogueDisappearTimer = nbt.getDouble("HordeDialogueDisappearTimer");
 			HordeRX = nbt.getDouble("HordeRX");
 			HordeRZ = nbt.getDouble("HordeRZ");
 			hordespawnstoggle = nbt.getBoolean("hordespawnstoggle");
@@ -866,6 +870,7 @@ public class EngiesChaosModVariables {
 			truehardcoreenabledonworld = nbt.getBoolean("truehardcoreenabledonworld");
 			tstormlightning = nbt.getDouble("tstormlightning");
 			unlockedtruechaos = nbt.getBoolean("unlockedtruechaos");
+			unlockend = nbt.getBoolean("unlockend");
 			userids = nbt.getString("userids");
 			VeinMinerInstalled = nbt.getBoolean("VeinMinerInstalled");
 			warnonce = nbt.getBoolean("warnonce");
@@ -873,9 +878,6 @@ public class EngiesChaosModVariables {
 			wormholesharkorandnum = nbt.getDouble("wormholesharkorandnum");
 			xengiesharkoabletospawn = nbt.getBoolean("xengiesharkoabletospawn");
 			xengiesharkorandnum = nbt.getDouble("xengiesharkorandnum");
-			HordeDialogueDisappearTimer = nbt.getDouble("HordeDialogueDisappearTimer");
-			finalforecasthordedialogue = nbt.getBoolean("finalforecasthordedialogue");
-			unlockend = nbt.getBoolean("unlockend");
 		}
 
 		@Override
@@ -989,6 +991,7 @@ public class EngiesChaosModVariables {
 			nbt.putBoolean("extremeddaylightningenabled", extremeddaylightningenabled);
 			nbt.putBoolean("extremelightningenabled", extremelightningenabled);
 			nbt.putBoolean("FallingTreeInstalled", FallingTreeInstalled);
+			nbt.putBoolean("finalforecasthordedialogue", finalforecasthordedialogue);
 			nbt.putBoolean("firstplayofaltsoundtrack", firstplayofaltsoundtrack);
 			nbt.putDouble("forecastdialogue", forecastdialogue);
 			nbt.putDouble("forecasthordedialogue", forecasthordedialogue);
@@ -1004,6 +1007,7 @@ public class EngiesChaosModVariables {
 			nbt.putBoolean("hewhowatches", hewhowatches);
 			nbt.putBoolean("HHGkilledtoggle", HHGkilledtoggle);
 			nbt.putDouble("hordecooldown", hordecooldown);
+			nbt.putDouble("HordeDialogueDisappearTimer", HordeDialogueDisappearTimer);
 			nbt.putDouble("HordeRX", HordeRX);
 			nbt.putDouble("HordeRZ", HordeRZ);
 			nbt.putBoolean("hordespawnstoggle", hordespawnstoggle);
@@ -1175,6 +1179,7 @@ public class EngiesChaosModVariables {
 			nbt.putBoolean("truehardcoreenabledonworld", truehardcoreenabledonworld);
 			nbt.putDouble("tstormlightning", tstormlightning);
 			nbt.putBoolean("unlockedtruechaos", unlockedtruechaos);
+			nbt.putBoolean("unlockend", unlockend);
 			nbt.putString("userids", userids);
 			nbt.putBoolean("VeinMinerInstalled", VeinMinerInstalled);
 			nbt.putBoolean("warnonce", warnonce);
@@ -1182,9 +1187,6 @@ public class EngiesChaosModVariables {
 			nbt.putDouble("wormholesharkorandnum", wormholesharkorandnum);
 			nbt.putBoolean("xengiesharkoabletospawn", xengiesharkoabletospawn);
 			nbt.putDouble("xengiesharkorandnum", xengiesharkorandnum);
-			nbt.putDouble("HordeDialogueDisappearTimer", HordeDialogueDisappearTimer);
-			nbt.putBoolean("finalforecasthordedialogue", finalforecasthordedialogue);
-			nbt.putBoolean("unlockend", unlockend);
 			return nbt;
 		}
 
@@ -1323,7 +1325,9 @@ public class EngiesChaosModVariables {
 		public boolean diffadvancement7 = false;
 		public boolean diffadvancement8 = false;
 		public boolean diffadvancement9 = false;
-		public double difficultyoverlaytoggle = 3.0;
+		public double difficultyoverlaycoordinate1 = 128.0;
+		public double difficultyoverlaycoordinate2 = 32.0;
+		public boolean difficultyoverlaytoggle = true;
 		public boolean DoomsdayAlive = false;
 		public boolean DoomsdayRiskTrackToggle = false;
 		public boolean DoomsdayTrackToggle = false;
@@ -1450,7 +1454,9 @@ public class EngiesChaosModVariables {
 			nbt.putBoolean("diffadvancement7", diffadvancement7);
 			nbt.putBoolean("diffadvancement8", diffadvancement8);
 			nbt.putBoolean("diffadvancement9", diffadvancement9);
-			nbt.putDouble("difficultyoverlaytoggle", difficultyoverlaytoggle);
+			nbt.putDouble("difficultyoverlaycoordinate1", difficultyoverlaycoordinate1);
+			nbt.putDouble("difficultyoverlaycoordinate2", difficultyoverlaycoordinate2);
+			nbt.putBoolean("difficultyoverlaytoggle", difficultyoverlaytoggle);
 			nbt.putBoolean("DoomsdayAlive", DoomsdayAlive);
 			nbt.putBoolean("DoomsdayRiskTrackToggle", DoomsdayRiskTrackToggle);
 			nbt.putBoolean("DoomsdayTrackToggle", DoomsdayTrackToggle);
@@ -1574,7 +1580,9 @@ public class EngiesChaosModVariables {
 			diffadvancement7 = nbt.getBoolean("diffadvancement7");
 			diffadvancement8 = nbt.getBoolean("diffadvancement8");
 			diffadvancement9 = nbt.getBoolean("diffadvancement9");
-			difficultyoverlaytoggle = nbt.getDouble("difficultyoverlaytoggle");
+			difficultyoverlaycoordinate1 = nbt.getDouble("difficultyoverlaycoordinate1");
+			difficultyoverlaycoordinate2 = nbt.getDouble("difficultyoverlaycoordinate2");
+			difficultyoverlaytoggle = nbt.getBoolean("difficultyoverlaytoggle");
 			DoomsdayAlive = nbt.getBoolean("DoomsdayAlive");
 			DoomsdayRiskTrackToggle = nbt.getBoolean("DoomsdayRiskTrackToggle");
 			DoomsdayTrackToggle = nbt.getBoolean("DoomsdayTrackToggle");
@@ -1717,6 +1725,8 @@ public class EngiesChaosModVariables {
 					variables.diffadvancement7 = message.data.diffadvancement7;
 					variables.diffadvancement8 = message.data.diffadvancement8;
 					variables.diffadvancement9 = message.data.diffadvancement9;
+					variables.difficultyoverlaycoordinate1 = message.data.difficultyoverlaycoordinate1;
+					variables.difficultyoverlaycoordinate2 = message.data.difficultyoverlaycoordinate2;
 					variables.difficultyoverlaytoggle = message.data.difficultyoverlaytoggle;
 					variables.DoomsdayAlive = message.data.DoomsdayAlive;
 					variables.DoomsdayRiskTrackToggle = message.data.DoomsdayRiskTrackToggle;

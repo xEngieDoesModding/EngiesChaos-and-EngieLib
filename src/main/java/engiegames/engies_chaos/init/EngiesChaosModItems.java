@@ -2282,10 +2282,10 @@ public class EngiesChaosModItems {
 			() -> new ForgeSpawnEggItem(EngiesChaosModEntities.NIGHTMARE_HOSTILE_BIBLICALLY_ACCURATE_ENGIE, -3010263, -3010263, new Item.Properties().tab(EngiesChaosModTabs.TAB_ENGIES_CHAOS_MOBS)));
 	public static final RegistryObject<Item> INSANITY_HOSTILE_BIBLICALLY_ACCURATE_ENGIE_SPAWN_EGG = REGISTRY.register("insanity_hostile_biblically_accurate_engie_spawn_egg",
 			() -> new ForgeSpawnEggItem(EngiesChaosModEntities.INSANITY_HOSTILE_BIBLICALLY_ACCURATE_ENGIE, -3010263, -3010263, new Item.Properties().tab(EngiesChaosModTabs.TAB_ENGIES_CHAOS_MOBS)));
-	public static final RegistryObject<Item> ENGIE_GAMES_HOSTILE_BIBLICALLY_ACCURATE_ENGIE_SPAWN_EGG = REGISTRY.register("engie_games_hostile_biblically_accurate_engie_spawn_egg",
-			() -> new ForgeSpawnEggItem(EngiesChaosModEntities.ENGIE_GAMES_HOSTILE_BIBLICALLY_ACCURATE_ENGIE, -3010263, -3010263, new Item.Properties().tab(EngiesChaosModTabs.TAB_ENGIES_CHAOS_MOBS)));
 	public static final RegistryObject<Item> ENGIE_POC_HOSTILE_BIBLICALLY_ACCURATE_ENGIE_SPAWN_EGG = REGISTRY.register("engie_poc_hostile_biblically_accurate_engie_spawn_egg",
 			() -> new ForgeSpawnEggItem(EngiesChaosModEntities.ENGIE_POC_HOSTILE_BIBLICALLY_ACCURATE_ENGIE, -3010263, -3010263, new Item.Properties().tab(EngiesChaosModTabs.TAB_ENGIES_CHAOS_MOBS)));
+	public static final RegistryObject<Item> ENGIE_GAMES_HOSTILE_BIBLICALLY_ACCURATE_ENGIE_SPAWN_EGG = REGISTRY.register("engie_games_hostile_biblically_accurate_engie_spawn_egg",
+			() -> new ForgeSpawnEggItem(EngiesChaosModEntities.ENGIE_GAMES_HOSTILE_BIBLICALLY_ACCURATE_ENGIE, -3010263, -3010263, new Item.Properties().tab(EngiesChaosModTabs.TAB_ENGIES_CHAOS_MOBS)));
 	public static final RegistryObject<Item> MONSTROSITY_ENGIE_SPAWN_EGG = REGISTRY.register("monstrosity_engie_spawn_egg",
 			() -> new ForgeSpawnEggItem(EngiesChaosModEntities.MONSTROSITY_ENGIE, -16777216, -3010263, new Item.Properties().tab(EngiesChaosModTabs.TAB_ENGIES_CHAOS_MOBS)));
 	public static final RegistryObject<Item> NIGHTMARE_MONSTROSITY_ENGIE_SPAWN_EGG = REGISTRY.register("nightmare_monstrosity_engie_spawn_egg",

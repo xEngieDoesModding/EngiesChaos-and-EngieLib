@@ -2,18 +2,15 @@
   "_fv": 79,
   "_type": "overlay",
   "definition": {
-    "priority": "HIGHEST",
+    "priority": "HIGH",
     "components": [
       {
         "type": "image",
         "data": {
-          "image": "diff012new.png",
+          "image": "difficultyoverlaybg.png",
           "use1Xscale": true,
-          "displayCondition": {
-            "name": "Difficulty012ReturnTrueCheck"
-          },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -21,13 +18,122 @@
       {
         "type": "image",
         "data": {
-          "image": "diff3new.png",
+          "image": "difficultyoverlaybgalt1.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "CheckForEngieGamesSwordAdvancment"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "difficultyoverlaybgalt2.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "CheckForAntimatterEngieGamesSwordAdvancment"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "difficultyoverlaybgalt3.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "CheckFor101PercentAdvancment"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "difficultyoverlaybgoutline.png",
+          "use1Xscale": true,
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diffneg1.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "DifficultyNegativeOneReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff0.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty0ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff1.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty1ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff2.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty2ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff3.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty3ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -35,13 +141,13 @@
       {
         "type": "image",
         "data": {
-          "image": "diff4new.png",
+          "image": "diff4.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty4ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -49,13 +155,13 @@
       {
         "type": "image",
         "data": {
-          "image": "diff5new.png",
+          "image": "diff5.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty5ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -63,13 +169,13 @@
       {
         "type": "image",
         "data": {
-          "image": "diff6new.png",
+          "image": "diff6.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty6ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -77,13 +183,13 @@
       {
         "type": "image",
         "data": {
-          "image": "diff7new.png",
+          "image": "diff7.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty7ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -91,13 +197,13 @@
       {
         "type": "image",
         "data": {
-          "image": "diff8new.png",
+          "image": "diff8.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty8ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -105,13 +211,13 @@
       {
         "type": "image",
         "data": {
-          "image": "diff9new.png",
+          "image": "diff9.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty9ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -119,13 +225,13 @@
       {
         "type": "image",
         "data": {
-          "image": "diff10new.png",
+          "image": "diff10.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty10ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -133,13 +239,13 @@
       {
         "type": "image",
         "data": {
-          "image": "diff11new.png",
+          "image": "diff11.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty11ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -147,13 +253,13 @@
       {
         "type": "image",
         "data": {
-          "image": "diff12new.png",
+          "image": "diff12.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty12ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -161,13 +267,13 @@
       {
         "type": "image",
         "data": {
-          "image": "diff13new.png",
+          "image": "diff13.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty13ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -175,13 +281,13 @@
       {
         "type": "image",
         "data": {
-          "image": "diff14new.png",
+          "image": "diff14.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty14ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -189,13 +295,13 @@
       {
         "type": "image",
         "data": {
-          "image": "diffantimatternew.png",
+          "image": "diff15.png",
           "use1Xscale": true,
           "displayCondition": {
-            "name": "Difficulty15to29ReturnTrueCheck"
+            "name": "Difficulty15ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -203,13 +309,209 @@
       {
         "type": "image",
         "data": {
-          "image": "diffcosmicnew.png",
+          "image": "diff16.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty16ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff17.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty17ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff18.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty18ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff19.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty19ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff20.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty20ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff21.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty21ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff22.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty22ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff23.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty23ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff24.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty24ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff25.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty25ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff26.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty26ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff27.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty27ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff28.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty28ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff29.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty29ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff30.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty30ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -217,13 +519,13 @@
       {
         "type": "image",
         "data": {
-          "image": "diffroughiannew.png",
+          "image": "diff31.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty31ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
           "y": 0,
           "locked": false
         }
@@ -231,13 +533,111 @@
       {
         "type": "image",
         "data": {
-          "image": "difffinalnew.png",
+          "image": "diff32.png",
           "use1Xscale": true,
           "displayCondition": {
             "name": "Difficulty32ReturnTrueCheck"
           },
           "anchorPoint": "TOP_RIGHT",
-          "x": 302,
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff33.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty33ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff34.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty34ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff525.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty525ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff690.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty690ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff250000.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty250000ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff500000.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty500000ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
+          "y": 0,
+          "locked": false
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "image": "diff525000.png",
+          "use1Xscale": true,
+          "displayCondition": {
+            "name": "Difficulty525000ReturnTrueCheck"
+          },
+          "anchorPoint": "TOP_RIGHT",
+          "x": 171,
           "y": 0,
           "locked": false
         }

@@ -23,7 +23,17 @@
       "fixedValue": 1.0,
       "name": "MobHitboxScaling"
     },
-    "modelLayers": [],
+    "modelLayers": [
+      {
+        "model": "Modelhostilewinter",
+        "texture": "outragedengiechristmas.png",
+        "disableHurtOverlay": false,
+        "glow": false,
+        "condition": {
+          "name": "WinterDisplayCondition"
+        }
+      }
+    ],
     "animations": [],
     "modelWidth": 0.6,
     "modelHeight": 1.9000000000000001,

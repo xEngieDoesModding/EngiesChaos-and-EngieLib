@@ -20,11 +20,13 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.DifficultyInstance;
@@ -40,6 +42,7 @@ import net.minecraft.nbt.CompoundTag;
 import javax.annotation.Nullable;
 
 import engiegames.engies_chaos.procedures.NegativeDifficultyAICheckProcedure;
+import engiegames.engies_chaos.procedures.MobHitboxScalingProcedure;
 import engiegames.engies_chaos.procedures.MadEngieTickProcedure;
 import engiegames.engies_chaos.procedures.HostileEngieSpawningConditionProcedure;
 import engiegames.engies_chaos.procedures.EntitySpawnsProcedure;
@@ -220,6 +223,17 @@ public class MadEngieEntity extends Monster {
 	public void baseTick() {
 		super.baseTick();
 		MadEngieTickProcedure.execute(this.level, this);
+		this.refreshDimensions();
+	}
+
+	@Override
+	public EntityDimensions getDimensions(Pose pose) {
+		Entity entity = this;
+		Level world = this.level;
+		double x = this.getX();
+		double y = this.getY();
+		double z = this.getZ();
+		return super.getDimensions(pose).scale((float) MobHitboxScalingProcedure.execute());
 	}
 
 	public static void init() {

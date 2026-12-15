@@ -50,6 +50,15 @@
         "condition": {
           "name": "HostileEngieHalloweenedDisplay"
         }
+      },
+      {
+        "model": "Modelhostilewinter",
+        "texture": "hostileengiechristmas.png",
+        "disableHurtOverlay": false,
+        "glow": false,
+        "condition": {
+          "name": "WinterDisplayCondition"
+        }
       }
     ],
     "animations": [],

@@ -57,6 +57,15 @@
         "condition": {
           "name": "BiblicallyAccurateEngieHalloweenedDisplay"
         }
+      },
+      {
+        "model": "Modelhostilewinter",
+        "texture": "biblicallyaccurateengiechristmas.png",
+        "disableHurtOverlay": false,
+        "glow": false,
+        "condition": {
+          "name": "WinterDisplayCondition"
+        }
       }
     ],
     "animations": [],

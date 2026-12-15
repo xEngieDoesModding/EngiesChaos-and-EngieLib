@@ -9,9 +9,23 @@ public class ConfigButton2Procedure {
 		if (entity == null)
 			return;
 		{
-			double _setval = 2;
+			boolean _setval = true;
 			entity.getCapability(EngiesChaosModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
 				capability.difficultyoverlaytoggle = _setval;
+				capability.syncPlayerVariables(entity);
+			});
+		}
+		{
+			double _setval = 192;
+			entity.getCapability(EngiesChaosModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+				capability.difficultyoverlaycoordinate1 = _setval;
+				capability.syncPlayerVariables(entity);
+			});
+		}
+		{
+			double _setval = 48;
+			entity.getCapability(EngiesChaosModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+				capability.difficultyoverlaycoordinate2 = _setval;
 				capability.syncPlayerVariables(entity);
 			});
 		}

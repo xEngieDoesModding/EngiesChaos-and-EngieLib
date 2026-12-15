@@ -16,10 +16,12 @@
       "fixedValue": false
     },
     "visualScale": {
-      "fixedValue": 0.93
+      "fixedValue": 0.93,
+      "name": "MobModelScaling"
     },
     "boundingBoxScale": {
-      "fixedValue": 1.0
+      "fixedValue": 1.0,
+      "name": "MobHitboxScaling"
     },
     "modelLayers": [
       {
@@ -56,6 +58,15 @@
         "glow": true,
         "condition": {
           "name": "HostileBiblicallyAccurateEngieHalloweenedDisplay"
+        }
+      },
+      {
+        "model": "Modelhostilewinter",
+        "texture": "hostilebiblicallyaccurateengiechristmas.png",
+        "disableHurtOverlay": false,
+        "glow": false,
+        "condition": {
+          "name": "WinterDisplayCondition"
         }
       }
     ],

@@ -25,6 +25,7 @@ import engiegames.engies_chaos.client.model.Modelmissilebeam;
 import engiegames.engies_chaos.client.model.Modelmadhalloween;
 import engiegames.engies_chaos.client.model.Modelinsanityhostile;
 import engiegames.engies_chaos.client.model.Modelinsanity;
+import engiegames.engies_chaos.client.model.Modelhostilewinter;
 import engiegames.engies_chaos.client.model.Modelhostile;
 import engiegames.engies_chaos.client.model.Modelheadlesshostile;
 import engiegames.engies_chaos.client.model.Modelenragedhalloween;
@@ -120,6 +121,7 @@ public class EngiesChaosModModels {
 		event.registerLayerDefinition(Modelbigboyo.LAYER_LOCATION, Modelbigboyo::createBodyLayer);
 		event.registerLayerDefinition(Modelclippedbyengie.LAYER_LOCATION, Modelclippedbyengie::createBodyLayer);
 		event.registerLayerDefinition(Modelmadhalloween.LAYER_LOCATION, Modelmadhalloween::createBodyLayer);
+		event.registerLayerDefinition(Modelhostilewinter.LAYER_LOCATION, Modelhostilewinter::createBodyLayer);
 		event.registerLayerDefinition(ModelShadowEngieSharkEntity.LAYER_LOCATION, ModelShadowEngieSharkEntity::createBodyLayer);
 		event.registerLayerDefinition(Modelcustomarmorl.LAYER_LOCATION, Modelcustomarmorl::createBodyLayer);
 		event.registerLayerDefinition(Modelboyotamedxengie.LAYER_LOCATION, Modelboyotamedxengie::createBodyLayer);

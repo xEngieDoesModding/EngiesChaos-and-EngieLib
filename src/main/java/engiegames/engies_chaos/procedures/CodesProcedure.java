@@ -11,6 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.chat.Component;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.advancements.AdvancementProgress;
@@ -136,7 +137,7 @@ public class CodesProcedure {
 			if (Calendar.getInstance().get(Calendar.MONTH) == 0 && Calendar.getInstance().get(Calendar.DAY_OF_MONTH) < 6) {
 				if (entity instanceof Player _player) {
 					ItemStack _setstack = new ItemStack(EngiesChaosModBlocks.ANGEL_HATTED_PRESENT.get()).copy();
-					_setstack.setCount(16);
+					_setstack.setCount(18);
 					ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
 				}
 			}
@@ -146,7 +147,7 @@ public class CodesProcedure {
 			if (Calendar.getInstance().get(Calendar.MONTH) == 11 && Calendar.getInstance().get(Calendar.DAY_OF_MONTH) >= 25) {
 				if (entity instanceof Player _player) {
 					ItemStack _setstack = new ItemStack(EngiesChaosModBlocks.ANGEL_HATTED_PRESENT.get()).copy();
-					_setstack.setCount(16);
+					_setstack.setCount(18);
 					ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
 				}
 			}
@@ -179,10 +180,8 @@ public class CodesProcedure {
 					{
 						Entity _ent = entity;
 						if (!_ent.level.isClientSide() && _ent.getServer() != null) {
-							_ent.getServer().getCommands().performPrefixedCommand(
-									new CommandSourceStack(CommandSource.NULL, _ent.position(), _ent.getRotationVector(), _ent.level instanceof ServerLevel ? (ServerLevel) _ent.level : null, 4, _ent.getName().getString(), _ent.getDisplayName(),
-											_ent.level.getServer(), _ent),
-									"tellraw @p [\"\",{\"text\":\"<\"},{\"text\":\"[\",\"color\":\"red\"},{\"text\":\"All \",\"color\":\"green\"},{\"text\":\"About\",\"color\":\"yellow\"},{\"text\":\" Engie \",\"color\":\"red\"},{\"text\":\"Content Creator\",\"color\":\"gold\"},{\"text\":\"]\",\"color\":\"red\"},{\"text\":\" EngieGamesOnTTV\",\"color\":\"gold\"},{\"text\":\"> 5/25 (MM/DD).\"}]");
+							_ent.getServer().getCommands().performPrefixedCommand(new CommandSourceStack(CommandSource.NULL, _ent.position(), _ent.getRotationVector(), _ent.level instanceof ServerLevel ? (ServerLevel) _ent.level : null, 4,
+									_ent.getName().getString(), _ent.getDisplayName(), _ent.level.getServer(), _ent), "\u00A7cYou goofy silly, you can't use this code until May 25th to May 31st!");
 						}
 					}
 				}
@@ -209,15 +208,8 @@ public class CodesProcedure {
 						ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
 					}
 				} else if (EngiesChaosModVariables.MapVariables.get(world).Birthday == false) {
-					{
-						Entity _ent = entity;
-						if (!_ent.level.isClientSide() && _ent.getServer() != null) {
-							_ent.getServer().getCommands().performPrefixedCommand(
-									new CommandSourceStack(CommandSource.NULL, _ent.position(), _ent.getRotationVector(), _ent.level instanceof ServerLevel ? (ServerLevel) _ent.level : null, 4, _ent.getName().getString(), _ent.getDisplayName(),
-											_ent.level.getServer(), _ent),
-									"tellraw @p [\"\",{\"text\":\"<\"},{\"text\":\"[\",\"color\":\"red\"},{\"text\":\"All \",\"color\":\"green\"},{\"text\":\"About\",\"color\":\"yellow\"},{\"text\":\" Engie \",\"color\":\"red\"},{\"text\":\"Content Creator\",\"color\":\"gold\"},{\"text\":\"]\",\"color\":\"red\"},{\"text\":\" EngieGamesOnTTV\",\"color\":\"gold\"},{\"text\":\"> 5/25 (MM/DD).\"}]");
-						}
-					}
+					if (entity instanceof Player _player && !_player.level.isClientSide())
+						_player.displayClientMessage(Component.literal("\u00A7cYou silly goober, you can't use this code until May 25th to May 31st!"), false);
 				}
 			}
 		}
@@ -312,11 +304,29 @@ public class CodesProcedure {
 				}
 			}
 		}
-		if ((((entity instanceof Player _entity71 && _entity71.containerMenu instanceof EngiesChaosModMenus.MenuAccessor _menu71) ? _menu71.getMenuState(0, "codeinput", "") : "").toLowerCase()).equals("lucky")) {
+		if ((((entity instanceof Player _entity71 && _entity71.containerMenu instanceof EngiesChaosModMenus.MenuAccessor _menu71) ? _menu71.getMenuState(0, "codeinput", "") : "").toLowerCase()).equals("feelinglucky")
+				|| (((entity instanceof Player _entity72 && _entity72.containerMenu instanceof EngiesChaosModMenus.MenuAccessor _menu72) ? _menu72.getMenuState(0, "codeinput", "") : "").toLowerCase()).equals("feeling lucky")
+				|| (((entity instanceof Player _entity73 && _entity73.containerMenu instanceof EngiesChaosModMenus.MenuAccessor _menu73) ? _menu73.getMenuState(0, "codeinput", "") : "").toLowerCase()).equals("feelinglucky?")
+				|| (((entity instanceof Player _entity74 && _entity74.containerMenu instanceof EngiesChaosModMenus.MenuAccessor _menu74) ? _menu74.getMenuState(0, "codeinput", "") : "").toLowerCase()).equals("feeling lucky?")) {
 			if (entity instanceof Player _player) {
 				ItemStack _setstack = new ItemStack(EngiesChaosModBlocks.LUCKY_BLOCK.get()).copy();
-				_setstack.setCount((int) Math.round(Mth.nextDouble(RandomSource.create(), 1, 64)));
+				_setstack.setCount(Math.round(Mth.nextInt(RandomSource.create(), 1, 32)));
 				ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
+			}
+			if (Mth.nextDouble(RandomSource.create(), 1, 100) <= 25) {
+				if (Mth.nextDouble(RandomSource.create(), 1, 100) <= 50) {
+					if (entity instanceof Player _player) {
+						ItemStack _setstack = new ItemStack(EngiesChaosModBlocks.UNLUCKY_BLOCK.get()).copy();
+						_setstack.setCount(1);
+						ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
+					}
+				} else if (Mth.nextDouble(RandomSource.create(), 1, 100) > 50) {
+					if (entity instanceof Player _player) {
+						ItemStack _setstack = new ItemStack(EngiesChaosModBlocks.UNLUCKY_BLOCK.get()).copy();
+						_setstack.setCount(1);
+						ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
+					}
+				}
 			}
 		}
 	}

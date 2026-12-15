@@ -9,7 +9,7 @@ public class ConfigButton5Procedure {
 		if (entity == null)
 			return;
 		{
-			double _setval = 0;
+			boolean _setval = false;
 			entity.getCapability(EngiesChaosModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
 				capability.difficultyoverlaytoggle = _setval;
 				capability.syncPlayerVariables(entity);
