@@ -36,86 +36,246 @@ public class MonstrosityDeathSharkoRightClickedOnEntityProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
 		if (entity == null || sourceentity == null)
 			return;
-		if ((entity instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false) && (entity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == sourceentity) {
-			if (sourceentity.isShiftKeyDown()) {
-				if (Math.random() <= 0.25) {
-					if (Math.random() <= 0.05 && Math.random() > 0.04) {
-						if (sourceentity instanceof Player _player && !_player.level.isClientSide())
-							_player.displayClientMessage(Component.literal(("As you pet " + entity.getDisplayName().getString() + ", you realise that " + "they" + " are slowly healing...")), true);
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 2, false, true));
-					} else if (Math.random() <= 0.04 && Math.random() > 0.03) {
-						if (sourceentity instanceof Player _player && !_player.level.isClientSide())
-							_player.displayClientMessage(Component.literal(("As you pet " + entity.getDisplayName().getString() + ", you realise that " + "they" + " are much more resiliant...")), true);
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 3, false, true));
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 3, false, true));
-					} else if (Math.random() <= 0.03 && Math.random() > 0.02) {
-						if (sourceentity instanceof Player _player && !_player.level.isClientSide())
-							_player.displayClientMessage(Component.literal(("As you pet " + entity.getDisplayName().getString() + ", you realise that " + "they" + " are much more stronger...")), true);
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 3, false, true));
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 600, 3, false, true));
-					} else if (Math.random() <= 0.02 && Math.random() > 0.01) {
-						if (sourceentity instanceof Player _player && !_player.level.isClientSide())
-							_player.displayClientMessage(Component.literal(("As you pet " + entity.getDisplayName().getString() + ", you realise that " + "they" + " are a little bit faster now...")), true);
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1, false, true));
-					} else if (Math.random() <= 0.01 && Math.random() > 0.001) {
-						if (sourceentity instanceof Player _player && !_player.level.isClientSide())
-							_player.displayClientMessage(Component.literal(("As you pet " + entity.getDisplayName().getString() + ", you realise that " + "they" + " are gotten a little more health...")), true);
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 5, false, true));
-					} else if (Math.random() <= 0.001) {
-						if (sourceentity instanceof Player _player && !_player.level.isClientSide())
-							_player.displayClientMessage(Component.literal(("As you pet " + entity.getDisplayName().getString() + ", you realise that " + "they" + " are a little too strong...")), true);
-						if (world instanceof ServerLevel _level)
-							_level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, x, y, z, 5, 1, 1, 1, 1);
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 2, false, true));
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 1, false, true));
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 1, false, true));
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 3, false, true));
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 600, 3, false, true));
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1, false, true));
-						if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
-							_entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 5, false, true));
-					} else {
-						if (sourceentity instanceof Player _player && !_player.level.isClientSide())
-							_player.displayClientMessage(Component.literal((entity.getDisplayName().getString() + " gives you a big smile as you pet " + "them" + ".")), true);
+		if (!world.isClientSide()) {
+			if ((entity instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false) && (entity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == sourceentity) {
+				if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Items.SHEARS) {
+					if (!(sourceentity instanceof Player _plrCldCheck7 && _plrCldCheck7.getCooldowns().isOnCooldown((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem()))) {
+						if (sourceentity instanceof Player _player)
+							_player.getCooldowns().addCooldown((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem(), 50);
+						if (getEntityGameType(sourceentity) == GameType.SURVIVAL || getEntityGameType(sourceentity) == GameType.ADVENTURE) {
+							if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.UNBREAKING, (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY)) != 0) {
+								if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 1) {
+									if (Mth.nextInt(RandomSource.create(), 1, 100) < 50) {
+										{
+											ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
+											if (_ist.hurt(20, RandomSource.create(), null)) {
+												_ist.shrink(1);
+												_ist.setDamageValue(0);
+											}
+										}
+									}
+								} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 2) {
+									if (Mth.nextInt(RandomSource.create(), 1, 100) < 34) {
+										{
+											ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
+											if (_ist.hurt(20, RandomSource.create(), null)) {
+												_ist.shrink(1);
+												_ist.setDamageValue(0);
+											}
+										}
+									}
+								} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 3) {
+									if (Mth.nextInt(RandomSource.create(), 1, 100) < 25) {
+										{
+											ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
+											if (_ist.hurt(20, RandomSource.create(), null)) {
+												_ist.shrink(1);
+												_ist.setDamageValue(0);
+											}
+										}
+									}
+								}
+							} else {
+								{
+									ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
+									if (_ist.hurt(20, RandomSource.create(), null)) {
+										_ist.shrink(1);
+										_ist.setDamageValue(0);
+									}
+								}
+							}
+						}
+						if (world instanceof Level _level) {
+							if (!_level.isClientSide()) {
+								_level.playSound(null, new BlockPos(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sheep.shear")), SoundSource.NEUTRAL, 1, 1);
+							} else {
+								_level.playLocalSound((entity.getX()), (entity.getY()), (entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sheep.shear")), SoundSource.NEUTRAL, 1, 1, false);
+							}
+						}
+						if (sourceentity instanceof LivingEntity _entity)
+							_entity.swing(InteractionHand.MAIN_HAND, true);
+						if (world instanceof ServerLevel _level) {
+							ItemEntity entityToSpawn = new ItemEntity(_level, (entity.getX()), (entity.getY()), (entity.getZ()), new ItemStack(EngiesChaosModItems.MONSTROSITY_DEATH_SHARKO_CLOTH.get()));
+							entityToSpawn.setPickUpDelay(10);
+							_level.addFreshEntity(entityToSpawn);
+						}
 					}
-				} else if (Math.random() <= 0.005) {
-					if (sourceentity instanceof Player _player && !_player.level.isClientSide())
-						_player.displayClientMessage(Component.literal("Star begged and I responded with this change."), true);
+				} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Items.SHEARS) {
+					if (!(sourceentity instanceof Player _plrCldCheck43 && _plrCldCheck43.getCooldowns().isOnCooldown((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem()))) {
+						if (sourceentity instanceof Player _player)
+							_player.getCooldowns().addCooldown((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem(), 50);
+						if (getEntityGameType(sourceentity) == GameType.SURVIVAL || getEntityGameType(sourceentity) == GameType.ADVENTURE) {
+							if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.UNBREAKING, (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY)) != 0) {
+								if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 1) {
+									if (Mth.nextInt(RandomSource.create(), 1, 100) < 50) {
+										{
+											ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY);
+											if (_ist.hurt(20, RandomSource.create(), null)) {
+												_ist.shrink(1);
+												_ist.setDamageValue(0);
+											}
+										}
+									}
+								} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 2) {
+									if (Mth.nextInt(RandomSource.create(), 1, 100) < 34) {
+										{
+											ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY);
+											if (_ist.hurt(20, RandomSource.create(), null)) {
+												_ist.shrink(1);
+												_ist.setDamageValue(0);
+											}
+										}
+									}
+								} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 3) {
+									if (Mth.nextInt(RandomSource.create(), 1, 100) < 25) {
+										{
+											ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY);
+											if (_ist.hurt(20, RandomSource.create(), null)) {
+												_ist.shrink(1);
+												_ist.setDamageValue(0);
+											}
+										}
+									}
+								}
+							} else {
+								{
+									ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY);
+									if (_ist.hurt(20, RandomSource.create(), null)) {
+										_ist.shrink(1);
+										_ist.setDamageValue(0);
+									}
+								}
+							}
+						}
+						if (world instanceof Level _level) {
+							if (!_level.isClientSide()) {
+								_level.playSound(null, new BlockPos(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sheep.shear")), SoundSource.NEUTRAL, 1, 1);
+							} else {
+								_level.playLocalSound((entity.getX()), (entity.getY()), (entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sheep.shear")), SoundSource.NEUTRAL, 1, 1, false);
+							}
+						}
+						if (sourceentity instanceof LivingEntity _entity)
+							_entity.swing(InteractionHand.OFF_HAND, true);
+						if (world instanceof ServerLevel _level) {
+							ItemEntity entityToSpawn = new ItemEntity(_level, (entity.getX()), (entity.getY()), (entity.getZ()), new ItemStack(EngiesChaosModItems.MONSTROSITY_DEATH_SHARKO_CLOTH.get()));
+							entityToSpawn.setPickUpDelay(10);
+							_level.addFreshEntity(entityToSpawn);
+						}
+					}
 				} else {
-					if (sourceentity instanceof Player _player && !_player.level.isClientSide())
-						_player.displayClientMessage(Component.literal(("Anything to make " + entity.getDisplayName().getString() + " happy.")), true);
+					if (sourceentity.isShiftKeyDown()) {
+						if (Math.random() <= 0.25) {
+							if (Math.random() <= 0.05 && Math.random() > 0.04) {
+								if (sourceentity instanceof Player _player && !_player.level.isClientSide())
+									_player.displayClientMessage(Component.literal(("As you pet " + entity.getDisplayName().getString() + ", you realise that " + "they" + " are slowly healing...")), true);
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 2, false, true));
+							} else if (Math.random() <= 0.04 && Math.random() > 0.03) {
+								if (sourceentity instanceof Player _player && !_player.level.isClientSide())
+									_player.displayClientMessage(Component.literal(("As you pet " + entity.getDisplayName().getString() + ", you realise that " + "they" + " are much more resiliant...")), true);
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 3, false, true));
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 3, false, true));
+							} else if (Math.random() <= 0.03 && Math.random() > 0.02) {
+								if (sourceentity instanceof Player _player && !_player.level.isClientSide())
+									_player.displayClientMessage(Component.literal(("As you pet " + entity.getDisplayName().getString() + ", you realise that " + "they" + " are much more stronger...")), true);
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 3, false, true));
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 600, 3, false, true));
+							} else if (Math.random() <= 0.02 && Math.random() > 0.01) {
+								if (sourceentity instanceof Player _player && !_player.level.isClientSide())
+									_player.displayClientMessage(Component.literal(("As you pet " + entity.getDisplayName().getString() + ", you realise that " + "they" + " are a little bit faster now...")), true);
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1, false, true));
+							} else if (Math.random() <= 0.01 && Math.random() > 0.001) {
+								if (sourceentity instanceof Player _player && !_player.level.isClientSide())
+									_player.displayClientMessage(Component.literal(("As you pet " + entity.getDisplayName().getString() + ", you realise that " + "they" + " are gotten a little more health...")), true);
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 5, false, true));
+							} else if (Math.random() <= 0.001) {
+								if (sourceentity instanceof Player _player && !_player.level.isClientSide())
+									_player.displayClientMessage(Component.literal(("As you pet " + entity.getDisplayName().getString() + ", you realise that " + "they" + " are a little too strong...")), true);
+								if (world instanceof ServerLevel _level)
+									_level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, x, y, z, 5, 1, 1, 1, 1);
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 2, false, true));
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 1, false, true));
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 1, false, true));
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 3, false, true));
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 600, 3, false, true));
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1, false, true));
+								if (entity instanceof LivingEntity _entity && !_entity.level.isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 5, false, true));
+							} else {
+								if (sourceentity instanceof Player _player && !_player.level.isClientSide())
+									_player.displayClientMessage(Component.literal((entity.getDisplayName().getString() + " gives you a big smile as you pet " + "them" + ".")), true);
+							}
+						} else if (Math.random() <= 0.005) {
+							if (sourceentity instanceof Player _player && !_player.level.isClientSide())
+								_player.displayClientMessage(Component.literal("Star begged and I responded with this change."), true);
+						} else {
+							if (sourceentity instanceof Player _player && !_player.level.isClientSide())
+								_player.displayClientMessage(Component.literal(("Anything to make " + entity.getDisplayName().getString() + " happy.")), true);
+						}
+					} else {
+						if ((entity instanceof MonstrosityDeathSharkoEntity _datEntI ? _datEntI.getEntityData().get(MonstrosityDeathSharkoEntity.DATA_SharkoState) : 0) == 0) {
+							if (entity instanceof MonstrosityDeathSharkoEntity _datEntSetI)
+								_datEntSetI.getEntityData().set(MonstrosityDeathSharkoEntity.DATA_SharkoState, 1);
+							entity.getPersistentData().putDouble("SharkoStateTimerForChance", Math.round(Mth.nextDouble(RandomSource.create(), 30, 60)));
+						} else if ((entity instanceof MonstrosityDeathSharkoEntity _datEntI ? _datEntI.getEntityData().get(MonstrosityDeathSharkoEntity.DATA_SharkoState) : 0) >= 1
+								&& (entity instanceof MonstrosityDeathSharkoEntity _datEntI ? _datEntI.getEntityData().get(MonstrosityDeathSharkoEntity.DATA_SharkoState) : 0) <= 3) {
+							if (entity instanceof MonstrosityDeathSharkoEntity _datEntSetI)
+								_datEntSetI.getEntityData().set(MonstrosityDeathSharkoEntity.DATA_SharkoState, 0);
+							entity.getPersistentData().putDouble("SharkoStateTimerForChance", Math.round(Mth.nextDouble(RandomSource.create(), 30, 60)));
+						}
+					}
 				}
 			} else {
-				if ((entity instanceof MonstrosityDeathSharkoEntity _datEntI ? _datEntI.getEntityData().get(MonstrosityDeathSharkoEntity.DATA_SharkoState) : 0) == 0) {
-					if (entity instanceof MonstrosityDeathSharkoEntity _datEntSetI)
-						_datEntSetI.getEntityData().set(MonstrosityDeathSharkoEntity.DATA_SharkoState, 1);
-					entity.getPersistentData().putDouble("SharkoStateTimerForChance", Math.round(Mth.nextDouble(RandomSource.create(), 30, 60)));
-				} else if ((entity instanceof MonstrosityDeathSharkoEntity _datEntI ? _datEntI.getEntityData().get(MonstrosityDeathSharkoEntity.DATA_SharkoState) : 0) >= 1
-						&& (entity instanceof MonstrosityDeathSharkoEntity _datEntI ? _datEntI.getEntityData().get(MonstrosityDeathSharkoEntity.DATA_SharkoState) : 0) <= 3) {
-					if (entity instanceof MonstrosityDeathSharkoEntity _datEntSetI)
-						_datEntSetI.getEntityData().set(MonstrosityDeathSharkoEntity.DATA_SharkoState, 0);
-					entity.getPersistentData().putDouble("SharkoStateTimerForChance", Math.round(Mth.nextDouble(RandomSource.create(), 30, 60)));
-				}
-			}
-		} else {
-			if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Items.SHEARS) {
-				if (getEntityGameType(sourceentity) == GameType.SURVIVAL || getEntityGameType(sourceentity) == GameType.ADVENTURE) {
-					if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.UNBREAKING, (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY)) != 0) {
-						if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 1) {
-							if (Mth.nextInt(RandomSource.create(), 1, 100) < 50) {
+				if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Items.SHEARS) {
+					if (!(sourceentity instanceof Player _plrCldCheck121 && _plrCldCheck121.getCooldowns().isOnCooldown((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem()))) {
+						if (sourceentity instanceof Player _player)
+							_player.getCooldowns().addCooldown((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem(), 100);
+						if (getEntityGameType(sourceentity) == GameType.SURVIVAL || getEntityGameType(sourceentity) == GameType.ADVENTURE) {
+							if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.UNBREAKING, (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY)) != 0) {
+								if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 1) {
+									if (Mth.nextInt(RandomSource.create(), 1, 100) < 50) {
+										{
+											ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
+											if (_ist.hurt(20, RandomSource.create(), null)) {
+												_ist.shrink(1);
+												_ist.setDamageValue(0);
+											}
+										}
+									}
+								} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 2) {
+									if (Mth.nextInt(RandomSource.create(), 1, 100) < 34) {
+										{
+											ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
+											if (_ist.hurt(20, RandomSource.create(), null)) {
+												_ist.shrink(1);
+												_ist.setDamageValue(0);
+											}
+										}
+									}
+								} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 3) {
+									if (Mth.nextInt(RandomSource.create(), 1, 100) < 25) {
+										{
+											ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
+											if (_ist.hurt(20, RandomSource.create(), null)) {
+												_ist.shrink(1);
+												_ist.setDamageValue(0);
+											}
+										}
+									}
+								}
+							} else {
 								{
 									ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
 									if (_ist.hurt(20, RandomSource.create(), null)) {
@@ -124,76 +284,60 @@ public class MonstrosityDeathSharkoRightClickedOnEntityProcedure {
 									}
 								}
 							}
-						} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 2) {
-							if (Mth.nextInt(RandomSource.create(), 1, 100) < 34) {
-								{
-									ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
-									if (_ist.hurt(20, RandomSource.create(), null)) {
-										_ist.shrink(1);
-										_ist.setDamageValue(0);
-									}
-								}
-							}
-						} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 3) {
-							if (Mth.nextInt(RandomSource.create(), 1, 100) < 25) {
-								{
-									ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
-									if (_ist.hurt(20, RandomSource.create(), null)) {
-										_ist.shrink(1);
-										_ist.setDamageValue(0);
-									}
-								}
+						}
+						if (world instanceof Level _level) {
+							if (!_level.isClientSide()) {
+								_level.playSound(null, new BlockPos(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sheep.shear")), SoundSource.NEUTRAL, 1, 1);
+							} else {
+								_level.playLocalSound((entity.getX()), (entity.getY()), (entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sheep.shear")), SoundSource.NEUTRAL, 1, 1, false);
 							}
 						}
-					} else {
-						{
-							ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
-							if (_ist.hurt(20, RandomSource.create(), null)) {
-								_ist.shrink(1);
-								_ist.setDamageValue(0);
-							}
+						if (sourceentity instanceof LivingEntity _entity)
+							_entity.swing(InteractionHand.MAIN_HAND, true);
+						if (world instanceof ServerLevel _level) {
+							ItemEntity entityToSpawn = new ItemEntity(_level, (entity.getX()), (entity.getY()), (entity.getZ()), new ItemStack(EngiesChaosModItems.MONSTROSITY_DEATH_SHARKO_CLOTH.get()));
+							entityToSpawn.setPickUpDelay(10);
+							_level.addFreshEntity(entityToSpawn);
 						}
 					}
-				}
-				if (world instanceof Level _level) {
-					if (!_level.isClientSide()) {
-						_level.playSound(null, new BlockPos(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sheep.shear")), SoundSource.NEUTRAL, 1, 1);
-					} else {
-						_level.playLocalSound((entity.getX()), (entity.getY()), (entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sheep.shear")), SoundSource.NEUTRAL, 1, 1, false);
-					}
-				}
-				if (sourceentity instanceof LivingEntity _entity)
-					_entity.swing(InteractionHand.MAIN_HAND, true);
-				if (world instanceof ServerLevel _level) {
-					ItemEntity entityToSpawn = new ItemEntity(_level, (entity.getX()), (entity.getY()), (entity.getZ()), new ItemStack(EngiesChaosModItems.MONSTROSITY_DEATH_SHARKO_CLOTH.get()));
-					entityToSpawn.setPickUpDelay(10);
-					_level.addFreshEntity(entityToSpawn);
-				}
-			} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Items.SHEARS) {
-				if (getEntityGameType(sourceentity) == GameType.SURVIVAL || getEntityGameType(sourceentity) == GameType.ADVENTURE) {
-					if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.UNBREAKING, (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY)) != 0) {
-						if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 1) {
-							if (Mth.nextInt(RandomSource.create(), 1, 100) < 50) {
-								{
-									ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY);
-									if (_ist.hurt(20, RandomSource.create(), null)) {
-										_ist.shrink(1);
-										_ist.setDamageValue(0);
+				} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Items.SHEARS) {
+					if (!(sourceentity instanceof Player _plrCldCheck157 && _plrCldCheck157.getCooldowns().isOnCooldown((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem()))) {
+						if (sourceentity instanceof Player _player)
+							_player.getCooldowns().addCooldown((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem(), 100);
+						if (getEntityGameType(sourceentity) == GameType.SURVIVAL || getEntityGameType(sourceentity) == GameType.ADVENTURE) {
+							if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.UNBREAKING, (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY)) != 0) {
+								if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 1) {
+									if (Mth.nextInt(RandomSource.create(), 1, 100) < 50) {
+										{
+											ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY);
+											if (_ist.hurt(20, RandomSource.create(), null)) {
+												_ist.shrink(1);
+												_ist.setDamageValue(0);
+											}
+										}
+									}
+								} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 2) {
+									if (Mth.nextInt(RandomSource.create(), 1, 100) < 34) {
+										{
+											ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY);
+											if (_ist.hurt(20, RandomSource.create(), null)) {
+												_ist.shrink(1);
+												_ist.setDamageValue(0);
+											}
+										}
+									}
+								} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 3) {
+									if (Mth.nextInt(RandomSource.create(), 1, 100) < 25) {
+										{
+											ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY);
+											if (_ist.hurt(20, RandomSource.create(), null)) {
+												_ist.shrink(1);
+												_ist.setDamageValue(0);
+											}
+										}
 									}
 								}
-							}
-						} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 2) {
-							if (Mth.nextInt(RandomSource.create(), 1, 100) < 34) {
-								{
-									ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY);
-									if (_ist.hurt(20, RandomSource.create(), null)) {
-										_ist.shrink(1);
-										_ist.setDamageValue(0);
-									}
-								}
-							}
-						} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.UNBREAKING) == 3) {
-							if (Mth.nextInt(RandomSource.create(), 1, 100) < 25) {
+							} else {
 								{
 									ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY);
 									if (_ist.hurt(20, RandomSource.create(), null)) {
@@ -203,29 +347,21 @@ public class MonstrosityDeathSharkoRightClickedOnEntityProcedure {
 								}
 							}
 						}
-					} else {
-						{
-							ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY);
-							if (_ist.hurt(20, RandomSource.create(), null)) {
-								_ist.shrink(1);
-								_ist.setDamageValue(0);
+						if (world instanceof Level _level) {
+							if (!_level.isClientSide()) {
+								_level.playSound(null, new BlockPos(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sheep.shear")), SoundSource.NEUTRAL, 1, 1);
+							} else {
+								_level.playLocalSound((entity.getX()), (entity.getY()), (entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sheep.shear")), SoundSource.NEUTRAL, 1, 1, false);
 							}
 						}
+						if (sourceentity instanceof LivingEntity _entity)
+							_entity.swing(InteractionHand.OFF_HAND, true);
+						if (world instanceof ServerLevel _level) {
+							ItemEntity entityToSpawn = new ItemEntity(_level, (entity.getX()), (entity.getY()), (entity.getZ()), new ItemStack(EngiesChaosModItems.MONSTROSITY_DEATH_SHARKO_CLOTH.get()));
+							entityToSpawn.setPickUpDelay(10);
+							_level.addFreshEntity(entityToSpawn);
+						}
 					}
-				}
-				if (world instanceof Level _level) {
-					if (!_level.isClientSide()) {
-						_level.playSound(null, new BlockPos(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sheep.shear")), SoundSource.NEUTRAL, 1, 1);
-					} else {
-						_level.playLocalSound((entity.getX()), (entity.getY()), (entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sheep.shear")), SoundSource.NEUTRAL, 1, 1, false);
-					}
-				}
-				if (sourceentity instanceof LivingEntity _entity)
-					_entity.swing(InteractionHand.OFF_HAND, true);
-				if (world instanceof ServerLevel _level) {
-					ItemEntity entityToSpawn = new ItemEntity(_level, (entity.getX()), (entity.getY()), (entity.getZ()), new ItemStack(EngiesChaosModItems.MONSTROSITY_DEATH_SHARKO_CLOTH.get()));
-					entityToSpawn.setPickUpDelay(10);
-					_level.addFreshEntity(entityToSpawn);
 				}
 			}
 		}

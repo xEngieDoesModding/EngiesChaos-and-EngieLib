@@ -48,7 +48,7 @@ public class AnyEngieDiesAddCountProcedure {
 						capability.syncPlayerVariables(sourceentity);
 					});
 				}
-			} else if (entity.getType().is(TagKey.create(Registry.ENTITY_TYPE_REGISTRY, new ResourceLocation("engies_chaos:mobs/hostilebiblically")))) {
+			} else if (entity.getType().is(TagKey.create(Registry.ENTITY_TYPE_REGISTRY, new ResourceLocation("engies_chaos:mobs/hostile_biblically")))) {
 				{
 					double _setval = (sourceentity.getCapability(EngiesChaosModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new EngiesChaosModVariables.PlayerVariables())).HostileBiblicallyKillCount + 1;
 					sourceentity.getCapability(EngiesChaosModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
@@ -126,7 +126,7 @@ public class AnyEngieDiesAddCountProcedure {
 						capability.syncPlayerVariables((sourceentity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null));
 					});
 				}
-			} else if (entity.getType().is(TagKey.create(Registry.ENTITY_TYPE_REGISTRY, new ResourceLocation("engies_chaos:mobs/hostilebiblically")))) {
+			} else if (entity.getType().is(TagKey.create(Registry.ENTITY_TYPE_REGISTRY, new ResourceLocation("engies_chaos:mobs/hostile_biblically")))) {
 				{
 					double _setval = ((sourceentity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null).getCapability(EngiesChaosModVariables.PLAYER_VARIABLES_CAPABILITY, null)
 							.orElse(new EngiesChaosModVariables.PlayerVariables())).HostileBiblicallyKillCount + 1;
