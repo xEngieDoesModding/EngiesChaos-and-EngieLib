@@ -59,7 +59,7 @@ public class PlayerTagCheckProcedure {
 					}
 					return new UUID(0, 0);
 				}
-			}.UUIDSafeParse("447fceafed574b92be559ae4a47b33bf")) || entity.getUUID().equals(new Object() {
+			}.UUIDSafeParse("e4f149ee88d24edb9bb93028b13fa964")) || entity.getUUID().equals(new Object() {
 				UUID UUIDSafeParse(String s) {
 					try {
 						return UUID.fromString(s);
@@ -67,7 +67,27 @@ public class PlayerTagCheckProcedure {
 					}
 					return new UUID(0, 0);
 				}
-			}.UUIDSafeParse("447fceaf-ed57-4b92-be55-9ae4a47b33bf"))) {
+			}.UUIDSafeParse("e4f149ee-88d2-4edb-9bb9-3028b13fa964"))) {
+				if (entity.getPersistentData().getBoolean("EngiesChaos_Contributor") == false) {
+					entity.getPersistentData().putBoolean("EngiesChaos_Contributor", true);
+				}
+			} else if (entity.getUUID().equals(new Object() {
+				UUID UUIDSafeParse(String s) {
+					try {
+						return UUID.fromString(s);
+					} catch (Exception e) {
+					}
+					return new UUID(0, 0);
+				}
+			}.UUIDSafeParse("dc5a25da9e054f79885c40ff301fae4d")) || entity.getUUID().equals(new Object() {
+				UUID UUIDSafeParse(String s) {
+					try {
+						return UUID.fromString(s);
+					} catch (Exception e) {
+					}
+					return new UUID(0, 0);
+				}
+			}.UUIDSafeParse("dc5a25da-9e05-4f79-885c-40ff301fae4d"))) {
 				if (entity.getPersistentData().getBoolean("EngiesChaos_Contributor") == false) {
 					entity.getPersistentData().putBoolean("EngiesChaos_Contributor", true);
 				}
